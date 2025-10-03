@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Earthquake Predictor</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.fullscreen/Control.FullScreen.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        h1 {
+            text-align: center;
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            margin: 0;
+        }
+        #controls {
+            padding: 10px;
+            background: #ecf0f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #map {
+            height: 500px;
+        }
+        #charts {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px;
+        }
+        canvas {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <h1>🌍 Earthquake Early Prediction System</h1>
+
+    <!-- Filter controls -->
+    <div id="controls">
+        <div>
+            <label>Min Magnitude: <input type="number" id="minMag" value="0" step="0.1"></label>
+            <label>Max Magnitude: <input type="number" id="maxMag" value="10" step="0.1"></label>
+            <button id="applyFilters">Apply Filters</button>
+        </div>
+        <div>
+            <button id="locateMe">📍 My Location</button>
+        </div>
+    </div>
+
+    <!-- Map -->
+    <div id="map"></div>
+
+    <!-- Charts -->
+    <div id="charts">
+        <div>
+            <h3>Magnitude Distribution</h3>
+            <canvas id="magnitudeChart" width="300" height="200"></canvas>
+        </div>
+        <div>
+            <h3>Earthquakes Over Time</h3>
+            <canvas id="timeChart" width="300" height="200"></canvas>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+    <script src="https://unpkg.com/leaflet.fullscreen/Control.FullScreen.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
